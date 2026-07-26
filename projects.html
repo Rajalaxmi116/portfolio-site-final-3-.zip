@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects &mdash; [Your Name]</title>
+  <meta name="description" content="Selected projects by [Your Name], including AI/ML and full-stack development work." />
+  <style>
+/* ============================================
+   Terminal Portfolio - shared stylesheet
+   Palette: near-black bg, soft green-grey text,
+   green accent (success), amber accent (prompt)
+   ============================================ */
+
+:root {
+  --bg: #0b0e0d;
+  --bg-raised: #101413;
+  --border: #26302c;
+  --text: #cfd8d2;
+  --text-dim: #7c8983;
+  --accent: #7ee787;
+  --accent-dim: #4c9a55;
+  --amber: #e3b341;
+  --danger: #f47067;
+  --font-mono: "JetBrains Mono", "Fira Code", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 4px;
+  --max-width: 780px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .type-cursor::after {
+    content: "_";
+    animation: blink 1s step-end infinite;
+  }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+a:hover { border-bottom-color: var(--accent); }
+
+/* Visible keyboard focus everywhere - required for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+/* Skip link - visible only on keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--amber);
+  color: #14170f;
+  padding: 0.6rem 1rem;
+  z-index: 100;
+  font-weight: 700;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Terminal window chrome used to frame the nav */
+.term-bar {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+.term-bar__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.term-dots {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.term-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.term-dots span:nth-child(1) { background: #f47067; }
+.term-dots span:nth-child(2) { background: #e3b341; }
+.term-dots span:nth-child(3) { background: #7ee787; }
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  color: var(--text-dim);
+  border-bottom: none;
+}
+.site-nav a::before { content: "./"; color: var(--accent-dim); }
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+}
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.prompt-line {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+.prompt-line .prompt-symbol { color: var(--accent); }
+
+h1, h2, h3 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f0f4f1;
+}
+h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 0.5rem; }
+h2 { font-size: 1.3rem; margin: 2.5rem 0 1rem; border-left: 3px solid var(--accent); padding-left: 0.6rem; }
+h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+
+p { color: var(--text); }
+.text-dim { color: var(--text-dim); }
+
+.output-block {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+.tag-list li {
+  border: 1px solid var(--border);
+  color: var(--amber);
+  font-size: 0.8rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius);
+}
+
+.project-links {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius);
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+}
+.btn:hover { background: rgba(126, 231, 135, 0.1); border-color: var(--accent); }
+
+/* Contact form */
+.form-field {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.form-field label {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+.form-field .required-mark {
+  color: var(--danger);
+}
+input,
+textarea {
+  font-family: var(--font-mono);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+input:hover, textarea:hover { border-color: var(--accent-dim); }
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin: 0 0 1.5rem;
+}
+legend {
+  color: var(--accent);
+  padding: 0 0.5rem;
+  font-size: 0.9rem;
+}
+.hint {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+.form-status {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.form-status[data-state="success"] { color: var(--accent); }
+.form-status[data-state="error"] { color: var(--danger); }
+
+footer.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+.site-footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.site-footer a { color: var(--text-dim); }
+.site-footer a:hover { color: var(--accent); }
+
+@media (max-width: 480px) {
+  .site-footer__inner { flex-direction: column; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="term-bar">
+    <div class="term-bar__inner">
+      <span class="term-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">home</a></li>
+          <li><a href="about.html">about</a></li>
+          <li><a href="projects.html" aria-current="page">projects</a></li>
+          <li><a href="contact.html">contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <p class="prompt-line"><span class="prompt-symbol">guest@portfolio:~$</span> ls ./projects</p>
+    <h1>Projects</h1>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="visually-hidden" style="border:none;padding-left:0;">// listing</h2>
+
+      <article class="output-block" aria-labelledby="project-1-title">
+        <h3 id="project-1-title">RAG-Based Study Assistant Chatbot</h3>
+        <p>A retrieval-augmented generation chatbot that reads PDF lecture notes and answers study questions, running on a local Ollama instance.</p>
+        <ul class="tag-list">
+          <li>RAG</li>
+          <li>Ollama</li>
+          <li>[Add stack details]</li>
+        </ul>
+        <p class="project-links">
+          <a href="[repo link]">source &rarr;</a>
+          <a href="[demo link]">demo &rarr;</a>
+        </p>
+      </article>
+
+      <article class="output-block" aria-labelledby="project-2-title">
+        <h3 id="project-2-title">E-Commerce Product Catalog (Thiranex Capstone)</h3>
+        <p>Full-stack deployment project: a modular product catalog frontend with client-side routing and optimized assets, deployed live.</p>
+        <ul class="tag-list">
+          <li>Full-stack</li>
+          <li>Deployment</li>
+          <li>[Add stack details]</li>
+        </ul>
+        <p class="project-links">
+          <a href="[repo link]">source &rarr;</a>
+          <a href="[live URL]">live &rarr;</a>
+        </p>
+      </article>
+
+      <article class="output-block" aria-labelledby="project-3-title">
+        <h3 id="project-3-title">This Portfolio Site</h3>
+        <p>A semantic, accessible, terminal-themed personal portfolio built with hand-written HTML5 and CSS.</p>
+        <ul class="tag-list">
+          <li>HTML5</li>
+          <li>Accessibility</li>
+          <li>CSS</li>
+        </ul>
+        <p class="project-links">
+          <a href="[repo link]">source &rarr;</a>
+        </p>
+      </article>
+
+      <article class="output-block" aria-labelledby="project-4-title">
+        <h3 id="project-4-title">[Add another project, or remove this block]</h3>
+        <p>[Short description]</p>
+        <ul class="tag-list">
+          <li>[Tag]</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>&copy; <span id="year">2026</span> [Your Name]</p>
+      <nav aria-label="Footer">
+        <a href="mailto:you@example.com">email</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
